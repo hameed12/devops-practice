@@ -1,0 +1,6 @@
+my DevOps learning journey
+
+operating System:Ubuntu 24
+Git Version:2.43.0
+Learning:DevOps
+Day:1
