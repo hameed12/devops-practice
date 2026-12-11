@@ -1,0 +1,30 @@
+name: First DevOps CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Verify repository files
+        run: |
+          echo "Listing files in repository..."
+          ls -la
+          cat README.md
+
+      - name: Test Docker build (if Dockerfile exists)
+        run: |
+          if [ -f "docker-demo/Dockerfile" ]; then
+            docker build -t ci-test-app ./docker-demo
+            echo "Docker image built successfully!"
+          else
+            echo "No Dockerfile found yet, skipping Docker build."
+          fi
